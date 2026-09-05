@@ -12,7 +12,7 @@ package main
 import (
     "fmt"
 
-    "github.com/dominionthedev/exp/sheme"
+    "github.com/dominionthedev/sheme"
     "github.com/leraniode/wondertone/palette"
     "github.com/leraniode/wondertone/tone"
 )

@@ -1,4 +1,4 @@
-module github.com/dominionthedev/exp/sheme
+module github.com/dominionthedev/sheme
 
 go 1.22
 
