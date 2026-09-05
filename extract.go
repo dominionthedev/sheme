@@ -44,10 +44,15 @@ func (s *ExtractStage) Process(ctx *Context) error {
 	return nil
 }
 
-// firstTone returns the first non-zero tone found under the given keys.
+// firstTone returns the first tone found under the given keys.
+//
+// Palette.Get's ok result is sufficient on its own: wondertone/palette's
+// Builder.Add rejects any Tone with an empty name, so a palette can never
+// contain a "found but zero" entry. If that invariant ever changes upstream,
+// this will need an explicit isZero(t) check added back.
 func firstTone(ctx *Context, keys ...string) tone.Tone {
 	for _, k := range keys {
-		if t, ok := ctx.Palette.Get(k); ok && !isZero(t) {
+		if t, ok := ctx.Palette.Get(k); ok {
 			return t
 		}
 	}
