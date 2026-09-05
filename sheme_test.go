@@ -36,7 +36,7 @@ func TestGenerate(t *testing.T) {
 		t.Fatalf("Generate failed: %v", err)
 	}
 
-	h := &TestHelper{}
+	h := &testHelper{}
 	if !h.IsValidTheme(content) {
 		t.Errorf("theme failed structural validation:\n%s", content)
 	}

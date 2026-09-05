@@ -5,12 +5,12 @@ import (
 	"strings"
 )
 
-// TestHelper provides assertions for rendered theme content.
+// testHelper provides assertions for rendered theme content.
 // Used in tests to validate the structural correctness of Generate() output.
-type TestHelper struct{}
+type testHelper struct{}
 
 // IsValidTheme checks that the rendered string has all required sections.
-func (h *TestHelper) IsValidTheme(content string) bool {
+func (h *testHelper) IsValidTheme(content string) bool {
 	required := []string{
 		"Color tokens",
 		`export COLOR_FG="`,
@@ -30,7 +30,7 @@ func (h *TestHelper) IsValidTheme(content string) bool {
 }
 
 // HasAllANSI checks that all 16 ANSI colour slots (COLOR_0..COLOR_15) are exported.
-func (h *TestHelper) HasAllANSI(content string) bool {
+func (h *testHelper) HasAllANSI(content string) bool {
 	for i := range 16 {
 		if !strings.Contains(content, fmt.Sprintf(`export COLOR_%d="`, i)) {
 			return false
@@ -40,7 +40,7 @@ func (h *TestHelper) HasAllANSI(content string) bool {
 }
 
 // HasAllOSC checks that OSC sequences for all 16 ANSI slots are present.
-func (h *TestHelper) HasAllOSC(content string) bool {
+func (h *testHelper) HasAllOSC(content string) bool {
 	for i := range 16 {
 		if !strings.Contains(content, fmt.Sprintf(`\033]4;%d;`, i)) {
 			return false
